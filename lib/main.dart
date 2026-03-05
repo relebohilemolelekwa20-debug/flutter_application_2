@@ -1,52 +1,133 @@
-// ===========================================
-// IMPORT: Bring in Flutter's Material Design widgets
-// Like borrowing tools from a friend
-// ===========================================
 import 'package:flutter/material.dart';
-// ===========================================
-// MAIN FUNCTION - Where the app starts
-// Like the power button on your TV
-// ===========================================
+
 void main() {
-// runApp = Flutter command to start the app
-// MyApp() = Create our main widgetg
-// const = This widget never changes
-runApp(const MyApp());
+  runApp(const MyApp());
 }
-// ===========================================
-// MYAPP WIDGET - The root of our app
-// StatelessWidget = This widget never changes (like your ID photo)
-// ===========================================
+
+// STATELESS WIDGET is a widget that never changes
+// Like an ID card – once printed it stays the same
 class MyApp extends StatelessWidget {
-// Constructor - creates the widget
-const MyApp({super.key});
-// build = This method creates the user interface
-@override
-Widget build(BuildContext context) {
-// MaterialApp = Google-style wrapper for our entire app
-return MaterialApp(
-debugShowCheckedModeBanner: false,
-// title = Name shown when switching between apps
-title: 'With no scarfold',
-// theme = Visual styling for the whole app
-theme: ThemeData(
-// primarySwatch = Main color scheme (like school uniform)
-primarySwatch: Colors.blue,
-),
-// home = First screen users see when app opens
-home: const MyHomePage(),
-);
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Student Info App',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const MyHomePage(),
+    );
+  }
 }
+
+// SCAFFOLD provides the basic structure of the app
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key});
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
 }
-// ===========================================
-// MYHOMEPAGE WIDGET - The main screen
-// For now, it's a placeholder
-// ===========================================
-class MyHomePage extends StatelessWidget {
-const MyHomePage({super.key});
-@override
-Widget build(BuildContext context) {
-// Placeholder = Temporary widget that shows nothing
-return const Placeholder();
+
+class _MyHomePageState extends State<MyHomePage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      // APP BAR
+      appBar: AppBar(
+        title: const Text("My Student Card"),
+        backgroundColor: Colors.blue,
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              print("Settings pressed");
+            },
+          ),
+        ],
+      ),
+
+      // BODY
+      body: const Center(
+        child: Text("Welcome to my first app!"),
+      ),
+
+      // FLOATING BUTTON
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          print("FAB pressed");
+        },
+        child: const Icon(Icons.add),
+      ),
+
+      // BOTTOM NAVIGATION
+      bottomNavigationBar: BottomNavigationBar(
+        items: [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: "Profile",
+          ),
+        ],
+      ),
+    );
+  }
 }
+
+// STATELESS WIDGET - Like a printed photo
+class PrintedPhoto extends StatelessWidget {
+  final String personName;
+  final String dateTaken;
+
+  const PrintedPhoto({
+    super.key,
+    required this.personName,
+    required this.dateTaken,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text("Person: $personName"),
+        Text("Date: $dateTaken"),
+      ],
+    );
+  }
+}
+
+// STATEFUL WIDGET - Like a whiteboard that can change
+class Whiteboard extends StatefulWidget {
+  const Whiteboard({super.key});
+
+  @override
+  State<Whiteboard> createState() => _WhiteboardState();
+}
+
+class _WhiteboardState extends State<Whiteboard> {
+  String message = "Hello";
+  int counter = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(message),
+        Text("Count: $counter"),
+        ElevatedButton(
+          onPressed: () {
+            setState(() {
+              message = "World";
+              counter++;
+            });
+          },
+          child: const Text("Change"),
+        ),
+      ],
+    );
+  }
 }
