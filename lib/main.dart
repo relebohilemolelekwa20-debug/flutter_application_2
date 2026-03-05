@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 // ===========================================
 void main() {
 // runApp = Flutter command to start the app
-// MyApp() = Create our main widget
+// MyApp() = Create our main widgetg
 // const = This widget never changes
 runApp(const MyApp());
 }
